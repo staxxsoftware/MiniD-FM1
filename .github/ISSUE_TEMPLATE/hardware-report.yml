@@ -1,0 +1,148 @@
+name: "MiniD hardware report"
+description: "Report real FM-1 results, including successful tests and hardware issues."
+title: "[Hardware] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing MiniD on an FM-1. Success reports are welcome as well as failures.
+        Report only checks you have already performed; select Not tried for anything untested.
+        For backup, installation and recovery, use the [published guide](https://github.com/staxxsoftware/MiniD-FM1/blob/main/INSTALL-AND-RECOVERY.md).
+        This issue is public. Do not attach full-flash backups, serial numbers, private settings or unredacted logs.
+  - type: input
+    id: firmware
+    attributes:
+      label: "MiniD version / release tag"
+      description: "Which firmware build did you use?"
+      placeholder: "v0.9.0-beta"
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: "FM-1 hardware revision or flash ID"
+      description: "If already known. No serial numbers, and no need to open the device."
+      placeholder: "Board revision or flash chip ID"
+  - type: input
+    id: previous-firmware
+    attributes:
+      label: "Previous firmware"
+      description: "Stock firmware or previous installed build, if known."
+  - type: input
+    id: update-environment
+    attributes:
+      label: "OS and updater version"
+      description: "Computer OS and updater name/version (if an update was performed)."
+      placeholder: "e.g. macOS, M-Flasher version"
+  - type: dropdown
+    id: update
+    attributes:
+      label: "Firmware update"
+      description: "Did the updater complete successfully?"
+      options:
+        - "Pass"
+        - "Fail"
+        - "Not tried"
+      default: 2
+    validations:
+      required: true
+  - type: dropdown
+    id: boot
+    attributes:
+      label: "Boot"
+      description: "Did MiniD start and remain responsive?"
+      options:
+        - "Pass"
+        - "Fail"
+        - "Not tried"
+      default: 2
+    validations:
+      required: true
+  - type: dropdown
+    id: audio
+    attributes:
+      label: "Physical keys and sound"
+      description: "Did the physical keys produce sound as expected?"
+      options:
+        - "Pass"
+        - "Fail"
+        - "Not tried"
+      default: 2
+    validations:
+      required: true
+  - type: dropdown
+    id: lights
+    attributes:
+      label: "LEDs"
+      description: "Did key/button lights and brightness behave as expected?"
+      options:
+        - "Pass"
+        - "Fail"
+        - "Not tried"
+      default: 2
+    validations:
+      required: true
+  - type: dropdown
+    id: midi
+    attributes:
+      label: "USB MIDI (device mode)"
+      description: "Did MIDI input work with the FM-1 connected as a USB device?"
+      options:
+        - "Pass"
+        - "Fail"
+        - "Not tried"
+      default: 2
+    validations:
+      required: true
+  - type: dropdown
+    id: preset
+    attributes:
+      label: "Preset recall after power cycle"
+      description: "Did a saved user sound recall correctly after a reboot?"
+      options:
+        - "Pass"
+        - "Fail"
+        - "Not tried"
+      default: 2
+    validations:
+      required: true
+  - type: dropdown
+    id: host
+    attributes:
+      label: "USB MIDI host (experimental)"
+      description: "Optional; report only if already tested."
+      options:
+        - "Pass"
+        - "Fail"
+        - "Not tried"
+      default: 2
+    validations:
+      required: true
+  - type: dropdown
+    id: recovery
+    attributes:
+      label: "Recovery or rollback"
+      description: "Optional; report only if already exercised. Do not perform recovery just to fill this form."
+      options:
+        - "Pass"
+        - "Fail"
+        - "Not tried"
+      default: 2
+    validations:
+      required: true
+  - type: textarea
+    id: host-details
+    attributes:
+      label: "USB host details (if tested)"
+      description: "Controller model, external power setup, note input, reconnect results and any stuck notes."
+  - type: textarea
+    id: failure
+    attributes:
+      label: "Failures or unexpected behaviour"
+      description: "First failing step, expected vs actual result, frequency, and short redacted logs or screenshots if helpful."
+      placeholder: "Steps to reproduce:\nExpected:\nActual:\nFrequency:"
+  - type: textarea
+    id: other
+    attributes:
+      label: "Other observations"
+      description: "Optional notes on sequencing, TRS MIDI, audio, settings, or anything else tested."
