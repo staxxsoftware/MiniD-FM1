@@ -1,6 +1,6 @@
 # Install and recover MiniD
 
-**FM-1 only | Preview dated 30 December 2026**
+**FM-1 only**
 
 This is experimental third-party firmware. Flashing changes the device;
 a successful software build is not a guarantee against a failed update.
@@ -41,18 +41,17 @@ unverified firmware on a unit that you cannot independently recover.
 
 ## 3. Verify and install
 
-After extracting the ZIP, on macOS or Linux run this from its top-level folder:
+Download the standalone `.fwsc` from the GitHub release, or use the
+`.fwsc` inside the release ZIP. To check the standalone file on macOS or
+Linux, run this in the download directory:
 
 ```sh
-shasum -a 256 firmware/MiniD-FM1.fwsc
+shasum -a 256 MiniD-FM1.fwsc
 ```
 
-Compare the output with the firmware entry in SHA256SUMS.txt. On Linux,
-`sha256sum -c SHA256SUMS.txt` can check the whole extracted release. On
-Windows, PowerShell's `Get-FileHash -Algorithm SHA256` can check the
-firmware file. The hashes detect changed bytes, not publisher identity.
-
-Expected firmware SHA-256:
+Compare the output with the SHA-256 in the matching release notes or
+checksum file. On Windows, use PowerShell's `Get-FileHash -Algorithm SHA256`.
+The SHA-256 below applies to the original `v0.9.0-beta` preview:
 
 ```text
 aad8e3bd9d3d1c4fa0e54b124fc9657f3a79b8aeeeec2a75b04852ccc2fccfad
@@ -60,14 +59,15 @@ aad8e3bd9d3d1c4fa0e54b124fc9657f3a79b8aeeeec2a75b04852ccc2fccfad
 
 1. In M-Flasher, confirm the connected device is an FM-1.
 2. Choose **Flash Firmware**, then choose
-   `firmware/MiniD-FM1.fwsc`.
+   `MiniD-FM1.fwsc`.
 3. Review the planned write. It must be a firmware installation, retaining
    the independent bootloader and leaving protected data areas alone.
    Do not choose Flash Bootloader or Restore Full Flash for installation.
    Cancel if the model or planned write differs from expectations.
 4. Confirm once. Do not disconnect USB or power while writing/verifying.
 5. After the utility reports successful verification, restart the unit.
-   The firmware identity is FM-1_990 (the existing build identity).
+   The firmware identity is `FM-1_64643001`. The original `v0.9.0-beta`
+   preview reported `FM-1_990`.
 6. Begin at low MASTER volume. Hold HOME and press PLAY for panic
    if a note gets stuck; this stops ARP and SEQ immediately. Check the keyboard, six pages and controls,
    preset recall, internal audio, and normal USB MIDI. Save a test user
@@ -111,9 +111,8 @@ creating valuable sounds.
   recovery utility's documentation; do not try random bootloader
   images or packages for other devices.
 
-Only the earlier recovery-capable MiniD build has been exercised on the
-project owner's FM-1. This preview has passed target compilation and
-software/controller-model tests but still needs a fresh hardware check.
+See the release notes for exact-build hardware validation and tested
+upgrade and rollback paths.
 
 ## References
 

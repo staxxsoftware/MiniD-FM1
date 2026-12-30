@@ -1,6 +1,6 @@
 # MiniD — FM-1
 
-Source snapshot for the 2026-12-30 MiniD branding preview. Formerly distributed as MiniD Faithful.
+MiniD was formerly distributed as MiniD Faithful.
 
 MiniD is an independent three-oscillator subtractive synth
 firmware for the physical M-VAVE FM-1, derived from Dinghy and the
@@ -18,8 +18,8 @@ see [docs/MINID-EXPANSION.md](docs/MINID-EXPANSION.md).
 This snapshot contains the complete application and loader source,
 linker scripts, generated font, register headers, packaging scripts,
 test scripts and test models. No previous patch is needed. The existing
-legacy Dinghy build filenames, storage identifiers and FM-1 product code
-are retained for compatibility; the user-facing brand is MiniD. This is an FM-1 release; do not install on SMK-37.
+legacy Dinghy build filenames and storage identifiers are retained.
+MiniD uses its own FM-1 product code. This is an FM-1 release; do not install on SMK-37.
 
 ### Prerequisites
 
@@ -64,12 +64,11 @@ sh tests/run_tests.sh
 The host simulator writes WAV and screen PNG files into build/host.
 The hardware compiler writes build/dinghy.bin (application),
 build/loader/ota.bin (update loader) and build/dinghy.fwsc (installable
-package). The default build, without a --release flag, is the correct
-FM-1_990 identity for this preview; do not choose a different board,
-version or model to reproduce it. The distributed firmware matched
-the rebuilt package byte for byte using the tested target toolchain.
-If a different toolchain or SDK produces a different package, compare
-the outputs and revalidate before distribution.
+package). Default and versioned FM-1 builds both use `FM-1_64643001`.
+The original `v0.9.0-beta` preview used `FM-1_990`. To reproduce that
+preview, build from its tag without `--release` using the documented
+JieLi toolchain and SDK. Compare rebuilt and published packages before
+distributing a release.
 
 Read docs/API.md and docs/RULES.md for the platform interfaces and
 integer-only/audio ISR constraints. docs/MAKE-IT-YOURS.md and

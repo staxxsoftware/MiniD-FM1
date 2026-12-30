@@ -1,0 +1,10 @@
+{
+  "displayname": "MiniD",
+  "author": "Staxx Software",
+  "what": "A three-oscillator subtractive synth for the M-VAVE FM-1. Shape sounds across six control pages, play 32 factory presets or save your own, and build patterns with a two-bar step sequencer, a latchable arpeggiator and oscillator chord mode.",
+  "kinds": [
+    "synth"
+  ],
+  "image": "screenshots/02-oscillators.png",
+  "sounds": "own: original MiniD factory presets synthesized in firmware"
+}
