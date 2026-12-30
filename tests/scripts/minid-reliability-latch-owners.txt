@@ -1,0 +1,18 @@
+100 btn 10
+150 btn 3
+200 btn 12
+300 keys 128
+310 trs 0x90 64 100
+320 midi 0x90 67 100
+400 keys 0
+410 trs 0x80 64 0
+420 midi 0x80 67 0
+900 usbdisconnect
+1500 trs 0xB0 120 0
+2000 btndown 8
+2050 btn 12
+2100 btnup 8
+2200 shot
+2400 midi 0x90 60 100
+2700 midi 0x80 60 0
+3200 end

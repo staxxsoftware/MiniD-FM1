@@ -1,0 +1,23 @@
+# MiniD Oscillator 3 keyboard control test
+0 shot
+200 midi 0x90 60 100
+800 midi 0x80 60 0
+1400 midi 0x90 72 100
+2000 midi 0x80 72 0
+2600 btndown 6
+2700 btndown 5
+2800 btnup 5
+2900 btnup 6
+3200 midi 0x90 60 100
+3800 midi 0x80 60 0
+4400 midi 0x90 72 100
+5000 midi 0x80 72 0
+5600 btndown 6
+5700 btndown 5
+5800 btnup 5
+5900 btnup 6
+6200 midi 0x90 60 100
+6800 midi 0x80 60 0
+7400 midi 0x90 72 100
+8000 midi 0x80 72 0
+8600 end

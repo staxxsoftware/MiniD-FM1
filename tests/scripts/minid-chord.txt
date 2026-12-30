@@ -1,0 +1,33 @@
+# One key plays a triad through the existing three oscillators.
+0 shot
+100 btn 3
+200 btn 3
+250 enc 2 1
+300 midi 0x90 60 100
+500 shot
+1000 enc 2 1
+1700 enc 2 1
+2400 enc 2 1
+3100 enc 2 1
+3800 enc 2 1
+4500 enc 2 1
+5200 enc 2 -6
+5900 enc 3 1
+6600 enc 3 1
+7300 enc 4 1
+7500 shot
+8000 enc 2 -1
+8700 midi 0x80 60 0
+9300 enc 2 1
+9350 keys 128
+9450 shot
+9700 keys 0
+10200 btn 10
+10300 btn 12
+10400 btn 3
+10500 midi 0x90 60 100
+10500 midi 0x90 67 90
+10700 midi 0x80 60 0
+10700 midi 0x80 67 0
+11000 btn 12
+11500 end

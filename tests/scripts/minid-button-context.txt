@@ -1,0 +1,50 @@
+# Each direct page still controls the actual synth parameters.
+100 btn 2
+120 enc 2 2
+200 btn 4
+220 enc 2 2
+300 btn 4
+320 enc 2 3
+400 btn 5
+420 enc 5 1
+500 btn 6
+520 enc 2 -4
+600 btn 3
+620 enc 2 2
+700 btn 8
+# REC on a synth page jumps to, and arms, the sequencer.
+800 btn 13
+850 midi 0x90 60 100
+870 midi 0x80 60 0
+900 btn 2
+950 shot
+1000 btndown 6
+1050 btn 2
+1100 btnup 6
+1150 shot
+1200 btn 3
+1250 shot
+1300 btn 2
+1400 btn 3
+1450 shot
+1500 btn 11
+1600 btn 13
+1700 btn 5
+1750 shot
+# Arp keeps working while changing synth pages.
+1800 btn 10
+1900 btn 12
+2000 btn 2
+2050 shot
+2100 btn 12
+# Selecting a synth page does not confirm a pending save.
+2200 btn 9
+2300 btn 4
+2350 shot
+2400 btn 8
+2500 btn 7
+2550 shot
+2600 btn 2
+2650 shot
+2700 btn 8
+2800 end

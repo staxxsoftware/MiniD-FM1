@@ -1,0 +1,36 @@
+# OSC3 LOW + MIDI CC1 vibrato integration
+
+0 shot
+
+# Starting OSC3 range is 16'. Four EDIT+FX presses select LOW.
+200 btndown 6
+250 btndown 2
+300 btnup 2
+350 btnup 6
+
+450 btndown 6
+500 btndown 2
+550 btnup 2
+600 btnup 6
+
+700 btndown 6
+750 btndown 2
+800 btnup 2
+850 btnup 6
+
+950 btndown 6
+1000 btndown 2
+1050 btnup 2
+1100 btnup 6
+
+# Sustained C4 and modulation wheel sweep.
+1400 midi 0x90 60 100
+
+# CC7 isolation check.
+4400 midi 0xB0 7 100
+
+# Return modulation to zero.
+5500 midi 0x80 60 0
+
+6000 shot
+6200 end

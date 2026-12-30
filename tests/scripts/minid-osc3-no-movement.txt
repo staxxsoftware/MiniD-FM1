@@ -1,0 +1,11 @@
+# OSC 3 tuning display test
+# Default tuning: divisor 320, displayed +0.31%
+
+0 shot
+200 midi 0x90 60 100
+500 btndown 6
+1400 shot
+2200 shot
+2500 btnup 6
+2700 midi 0x80 60 0
+3000 end

@@ -1,0 +1,39 @@
+# SEL toggles latch on ARP. Capture taps, preserve order, replace chord,
+# leave the page, change octave/direction, toggle off, stop and restart.
+0 shot
+100 btn 10
+150 btn 3
+175 shot
+200 btn 12
+300 midi 0x90 67 80
+300 midi 0x90 60 100
+310 midi 0x80 67 0
+320 midi 0x90 64 90
+390 midi 0x80 60 0
+400 midi 0x80 64 0
+450 shot
+470 btn 8
+900 btn 10
+1000 shot
+1020 midi 0x90 62 105
+1020 midi 0x90 55 75
+1060 midi 0x80 55 0
+1070 midi 0x80 62 0
+1350 enc 2 3
+1600 enc 4 1
+2100 btn 3
+2600 shot
+2700 keys 18560
+2720 btn 3
+2750 keys 0
+3200 btn 12
+3800 btn 12
+4100 midi 0x90 65 88
+4100 midi 0x80 65 0
+4450 btn 11
+4500 btn 12
+5000 btn 12
+5100 btn 10
+5200 btn 12
+5300 btn 12
+6000 end

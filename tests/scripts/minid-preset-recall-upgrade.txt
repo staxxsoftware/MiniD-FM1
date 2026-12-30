@@ -1,0 +1,11 @@
+# Start from old user slot 2. Save a new chord and mod setting.
+100 btn 3
+150 btn 3
+200 enc 2 1
+220 enc 3 1
+240 enc 4 1
+300 btn 5
+350 enc 2 7
+400 btn 9
+450 btn 9
+900 end

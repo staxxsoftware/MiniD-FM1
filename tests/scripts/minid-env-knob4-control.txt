@@ -1,0 +1,9 @@
+# MiniD ENV Knob 4 reserved control test
+0 shot
+200 midi 0x90 60 100
+500 btndown 4
+1000 shot
+1500 btnup 4
+1800 shot
+2200 midi 0x80 60 0
+2500 end

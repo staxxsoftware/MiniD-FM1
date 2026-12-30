@@ -1,0 +1,55 @@
+# Held chord, all directions, tempo, octave and gate settings.
+0 shot
+100 btn 10
+150 shot
+200 btn 12
+300 midi 0x90 60 100
+300 midi 0x90 64 90
+300 midi 0x90 67 80
+500 shot
+800 midi 0x80 60 0
+800 midi 0x80 64 0
+800 midi 0x80 67 0
+900 enc 2 1
+1000 midi 0x90 60 100
+1000 midi 0x90 64 90
+1000 midi 0x90 67 80
+1500 midi 0x80 60 0
+1500 midi 0x80 64 0
+1500 midi 0x80 67 0
+1600 enc 2 1
+1700 midi 0x90 60 100
+1700 midi 0x90 64 90
+1700 midi 0x90 67 80
+2300 midi 0x80 60 0
+2300 midi 0x80 64 0
+2300 midi 0x80 67 0
+2400 enc 2 1
+2500 midi 0x90 67 80
+2500 midi 0x90 60 100
+2500 midi 0x90 64 90
+2850 midi 0x80 60 0
+2850 midi 0x80 64 0
+2850 midi 0x80 67 0
+3000 enc 2 -3
+3020 enc 4 1
+3040 enc 3 17
+3060 enc 5 5
+3080 enc 1 -1
+3100 shot
+3200 midi 0x90 60 100
+3200 midi 0x90 64 90
+4500 midi 0x80 60 0
+4500 midi 0x80 64 0
+4700 keys 18560
+5100 keys 0
+5700 shot
+5800 midi 0x90 126 75
+5800 midi 0x90 127 60
+6300 midi 0x80 126 0
+6300 midi 0x80 127 0
+7000 btn 11
+7100 btn 12
+7200 shot
+7400 btn 12
+8000 end

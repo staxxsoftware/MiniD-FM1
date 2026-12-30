@@ -1,0 +1,12 @@
+100 btn 13
+200 keys 128
+300 keys 0
+400 btn 13
+500 btn 12
+700 btndown 8
+750 btn 12
+800 btnup 8
+850 shot
+1200 midi 0x90 64 100
+1500 midi 0x80 64 0
+2100 end

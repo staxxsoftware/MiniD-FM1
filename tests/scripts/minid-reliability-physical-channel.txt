@@ -1,0 +1,8 @@
+100 btn 3
+200 enc 5 1
+300 keys 128
+500 enc 5 1
+600 keys 0
+1100 keys 128
+1400 keys 0
+1900 end

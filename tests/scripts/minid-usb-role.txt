@@ -1,0 +1,19 @@
+# Role confirmation and note ownership on USB handover.
+0 shot
+100 btn 7
+200 btn 3
+250 shot
+300 enc 2 1
+400 shot
+500 btn 9
+550 shot
+600 keys 128
+620 midi 0x90 60 80
+650 trs 0x90 64 100
+700 midi 0x90 67 100
+1000 enc 2 -1
+1100 btn 9
+1300 trs 0x80 64 0
+1500 keys 0
+2000 shot
+2200 end

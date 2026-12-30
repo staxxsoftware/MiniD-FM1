@@ -1,0 +1,24 @@
+# Independent active brightness and idle illumination; defaults preserved.
+100 btn 7
+150 shot
+200 enc 2 -7
+300 enc 3 -4
+400 enc 4 1
+500 enc 5 1
+600 shot
+700 enc 2 -30
+800 enc 3 30
+900 shot
+1000 keys 128
+1100 shot
+1200 keys 0
+1300 btn 7
+1400 shot
+1500 btn 7
+1600 shot
+1700 enc 2 30
+1800 enc 3 -30
+1900 enc 4 -1
+2000 enc 5 -1
+2100 shot
+2200 end

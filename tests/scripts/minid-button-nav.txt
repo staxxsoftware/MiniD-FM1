@@ -1,0 +1,27 @@
+# Direct navigation should never alter a held sound.
+0 shot
+100 midi 0x90 60 100
+200 btn 2
+250 shot
+300 btn 4
+350 shot
+400 btn 4
+450 shot
+500 btn 5
+550 shot
+600 btn 6
+650 shot
+700 btn 3
+750 shot
+800 btn 8
+850 shot
+900 enc 0 1
+950 shot
+1000 btn 4
+1050 shot
+1100 btn 4
+1150 shot
+1200 btn 5
+1250 shot
+1500 midi 0x80 60 0
+2100 end

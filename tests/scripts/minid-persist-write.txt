@@ -1,0 +1,54 @@
+# Empty store: edit factory patch 5, write user slot 3 while a note is held.
+100 enc 6 4
+150 enc 0 2
+200 enc 2 7
+250 enc 0 1
+300 enc 4 -3
+400 btn 9
+450 enc 2 2
+500 midi 0x90 60 100
+550 btn 9
+700 shot
+800 midi 0x80 60 0
+1600 shot
+1700 btn 8
+1800 enc 6 -1
+1900 enc 6 1
+1950 shot
+# Enter notes, tempo and gate, save pattern 6, clear RAM and recall from bank.
+2000 btn 11
+2110 btn 13
+2200 midi 0x90 60 100
+2250 midi 0x80 60 0
+2300 btn 2
+2400 midi 0x90 67 90
+2450 midi 0x80 67 0
+2500 btn 13
+2600 enc 3 17
+2700 enc 4 -2
+2800 enc 5 -10
+2900 btn 9
+3000 enc 2 5
+3100 btn 9
+3300 shot
+3400 btn 11
+3500 btndown 6
+3550 btn 2
+3570 btnup 6
+3600 btn 3
+3700 btn 3
+3750 shot
+3800 btn 11
+3900 btn 12
+4500 btn 12
+# Lighting changes must coalesce and wait for silence.
+4600 btn 7
+4700 enc 2 -6
+4800 enc 3 -3
+4900 enc 4 1
+5000 enc 5 1
+5100 midi 0x90 60 100
+7100 shot
+7300 midi 0x80 60 0
+8100 shot
+8500 end

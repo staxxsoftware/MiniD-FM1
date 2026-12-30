@@ -1,0 +1,42 @@
+# MiniD Oscillator 3 six-range test
+0 shot
+200 midi 0x90 60 100
+400 midi 0x80 60 0
+800 btndown 6
+900 btndown 2
+1000 btnup 2
+1100 btnup 6
+1300 midi 0x90 60 100
+1600 midi 0x80 60 0
+2000 btndown 6
+2100 btndown 2
+2200 btnup 2
+2300 btnup 6
+2500 midi 0x90 60 100
+2800 midi 0x80 60 0
+3200 btndown 6
+3300 btndown 2
+3400 btnup 2
+3500 btnup 6
+3700 midi 0x90 60 100
+4000 midi 0x80 60 0
+4400 btndown 6
+4500 btndown 2
+4600 btnup 2
+4700 btnup 6
+4700 shot
+4900 midi 0x90 60 100
+5200 midi 0x80 60 0
+5600 btndown 6
+5700 btndown 2
+5800 btnup 2
+5900 btnup 6
+6100 midi 0x90 60 100
+6400 midi 0x80 60 0
+6800 btndown 6
+6900 btndown 2
+7000 btnup 2
+7100 btnup 6
+7300 midi 0x90 60 100
+8300 midi 0x80 60 0
+9000 end

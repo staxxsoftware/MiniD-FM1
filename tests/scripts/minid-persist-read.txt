@@ -1,0 +1,9 @@
+# Fresh process with the same simulated flash: boot last saved sound/pattern.
+100 shot
+200 btn 7
+300 shot
+400 btn 11
+500 shot
+600 btn 12
+1500 btn 12
+2200 end

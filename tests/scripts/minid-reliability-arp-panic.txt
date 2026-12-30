@@ -1,0 +1,15 @@
+100 btn 10
+150 btn 3
+200 btn 12
+300 midi 0x90 60 100
+400 midi 0x80 60 0
+700 midi 0xB0 120 0
+1200 midi 0x90 65 100
+1250 midi 0x80 65 0
+1600 btndown 8
+1650 btn 12
+1700 btnup 8
+1750 shot
+1900 midi 0x90 60 100
+2100 midi 0x80 60 0
+2700 end

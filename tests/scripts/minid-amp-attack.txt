@@ -1,0 +1,15 @@
+# MiniD amplifier attack control test
+0 shot
+200 midi 0x90 60 100
+1000 midi 0x80 60 0
+2000 btndown 4
+2100 enc 2 11
+2200 btnup 4
+2400 midi 0x90 60 100
+3400 midi 0x80 60 0
+4400 btndown 4
+4500 enc 2 -63
+4600 btnup 4
+4800 midi 0x90 60 100
+5800 midi 0x80 60 0
+6800 end

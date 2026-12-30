@@ -1,0 +1,57 @@
+# LCD regression: all six pages, all sub-banks, live control adjustments.
+# Keep a held note on the FM-1 keyboard while changing settings.
+100 shot
+200 keys 128
+300 enc 2 1
+400 enc 3 1
+500 shot
+600 enc 1 1
+700 enc 4 10
+800 shot
+900 enc 1 1
+1000 enc 2 4
+1100 enc 5 -1
+1200 shot
+1300 enc 0 1
+1400 enc 2 -10
+1500 enc 5 10
+1600 shot
+1700 enc 1 1
+1800 shot
+1900 enc 1 1
+2000 shot
+2100 enc 0 1
+2200 enc 2 10
+2300 enc 3 8
+2400 enc 4 12
+2500 enc 5 2
+2600 shot
+2700 enc 0 1
+2800 enc 2 100
+2900 enc 3 100
+3000 shot
+3100 enc 1 1
+3200 enc 2 -5
+3300 enc 3 -10
+3400 enc 4 -10
+3500 shot
+3600 enc 0 1
+3700 enc 2 4
+3800 enc 3 -1
+3900 enc 4 10
+4000 enc 5 3
+4100 shot
+4200 enc 3 1
+4300 shot
+4400 enc 0 1
+4500 enc 5 1
+4600 enc 2 20
+4700 shot
+4800 midi 0xB2 1 127
+4900 shot
+5000 midi 0xB2 1 0
+5100 shot
+5200 keys 0
+5300 btn 8
+5400 shot
+6200 end

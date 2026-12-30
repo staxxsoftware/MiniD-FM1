@@ -1,0 +1,6 @@
+# Attempt another save with a simulated power loss; previous bank must survive.
+100 btn 7
+200 enc 2 2
+300 btn 9
+400 shot
+2800 end

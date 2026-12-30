@@ -1,0 +1,36 @@
+# Observe splash while inactive; view main panel after it times out.
+0 shot
+300 shot
+700 shot
+800 btn 6
+900 shot
+1000 btn 2
+1100 shot
+1200 btn 4
+1300 shot
+1400 btn 4
+1500 shot
+1600 btn 3
+1700 shot
+1800 btn 3
+1900 shot
+2000 btn 5
+2100 shot
+2200 btn 10
+2300 shot
+2400 btn 11
+2500 shot
+2600 btn 9
+2700 shot
+2800 btn 8
+2900 btn 9
+3000 shot
+3100 btn 8
+3200 btn 7
+3300 shot
+3400 btn 3
+3500 shot
+3650 btn 11
+3750 btn 3
+3850 shot
+4000 end

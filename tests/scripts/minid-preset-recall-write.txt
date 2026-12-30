@@ -1,0 +1,59 @@
+# Two independent sounds, with chord type/inversion/voicing and wheel values.
+100 enc 6 1
+150 btn 3
+200 enc 4 5
+210 enc 5 2
+250 btn 3
+260 enc 2 2
+270 enc 3 2
+280 enc 4 1
+300 btn 5
+310 enc 2 17
+320 enc 5 1
+330 enc 3 -1
+340 enc 4 2
+400 btn 2
+410 enc 2 7
+500 btn 9
+550 btn 9
+700 btn 8
+750 enc 6 1
+800 enc 6 -1
+850 btn 3
+900 btn 3
+950 enc 2 -1
+960 enc 3 -1
+970 enc 4 -1
+1000 btn 5
+1050 enc 2 -12
+1060 btn 2
+1070 enc 2 -4
+1080 enc 3 2
+1100 btn 9
+1150 enc 2 1
+1200 btn 9
+1400 btn 8
+1450 enc 6 -1
+1500 enc 6 1
+1550 enc 6 1
+1600 btn 7
+1650 enc 2 -3
+1660 enc 3 -2
+1700 btn 9
+1800 btn 8
+1850 btn 1
+1900 btn 10
+1950 btn 3
+2000 btn 12
+2050 enc 6 -1
+2100 enc 6 -1
+2150 enc 6 -1
+2200 btn 12
+2250 btn 13
+2300 keys 128
+2350 keys 0
+2400 btn 13
+2450 btn 12
+2500 enc 6 1
+2600 btn 12
+3200 end

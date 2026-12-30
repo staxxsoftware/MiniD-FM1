@@ -1,0 +1,15 @@
+# MiniD glide display test
+0 shot
+200 btndown 7
+300 enc 2 5
+400 btnup 7
+1000 shot
+1200 btndown 7
+1300 enc 2 20
+1400 btnup 7
+2000 shot
+2200 btndown 7
+2300 enc 2 -20
+2400 btnup 7
+3000 shot
+3500 end

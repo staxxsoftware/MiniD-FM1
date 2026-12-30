@@ -1,0 +1,37 @@
+# Step entry from physical keys and MIDI, across both bars, then loop and stop.
+100 btn 11
+120 btn 13
+200 keys 128
+250 keys 0
+300 btn 2
+400 midi 0x90 67 90
+450 midi 0x80 67 0
+500 enc 2 13
+600 midi 0x90 48 100
+650 midi 0x80 48 0
+700 enc 2 14
+800 midi 0x90 72 100
+850 midi 0x80 72 0
+900 shot
+1000 btn 12
+1060 shot
+1080 midi 0x90 60 100
+1190 midi 0x80 60 0
+1400 shot
+2000 btn 8
+2100 shot
+2980 midi 0x90 55 100
+3030 midi 0x80 55 0
+3200 btn 11
+3250 shot
+5150 btn 12
+5400 shot
+5800 btndown 6
+5850 btn 2
+5900 btnup 6
+6000 shot
+6050 enc 3 17
+6070 enc 4 5
+6100 btn 12
+9700 btn 12
+9900 end

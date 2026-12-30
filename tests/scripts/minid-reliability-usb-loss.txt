@@ -1,0 +1,12 @@
+100 keys 128
+200 trs 0x90 64 100
+300 midi 0x90 67 100
+500 midi 0x90 69 100
+500 usbdisconnect
+500 midi 0x90 71 100
+550 midi 0x80 71 0
+800 midi 0x90 72 100
+900 midi 0x80 72 0
+1200 trs 0x80 64 0
+1400 keys 0
+1900 end

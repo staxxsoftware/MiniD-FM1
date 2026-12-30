@@ -1,0 +1,27 @@
+# MiniD filter envelope release test
+0 shot
+50 btndown 4
+60 enc 5 11
+100 btnup 4
+150 btndown 4
+160 btndown 6
+180 enc 5 40
+190 btnup 6
+195 btnup 4
+300 midi 0x90 60 100
+1300 midi 0x80 60 0
+2800 btndown 4
+2850 btndown 6
+2900 enc 3 2
+3000 btnup 6
+3050 btnup 4
+3200 midi 0x90 60 100
+4200 midi 0x80 60 0
+5700 btndown 4
+5750 btndown 6
+5800 enc 3 -63
+5900 btnup 6
+5950 btnup 4
+6100 midi 0x90 60 100
+7100 midi 0x80 60 0
+8600 end

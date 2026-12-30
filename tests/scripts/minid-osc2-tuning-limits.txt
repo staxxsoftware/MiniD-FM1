@@ -1,0 +1,8 @@
+# OSC 2 tuning limits test
+0 btndown 6
+200 enc 3 20
+500 shot
+800 enc 3 -40
+1100 shot
+1400 btnup 6
+1600 end

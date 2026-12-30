@@ -1,0 +1,15 @@
+# OSC 1 independent range test
+# Default range: 8'
+
+0 shot
+200 midi 0x90 60 100
+500 btndown 6
+600 btndown 12
+800 btnup 12
+1000 shot
+1200 btndown 12
+1400 btnup 12
+1600 shot
+1800 btnup 6
+2000 midi 0x80 60 0
+3000 end

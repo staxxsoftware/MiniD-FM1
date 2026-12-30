@@ -1,0 +1,15 @@
+# MiniD amplifier decay control test
+0 shot
+200 midi 0x90 60 100
+1200 midi 0x80 60 0
+2200 btndown 4
+2300 enc 3 2
+2400 btnup 4
+2600 midi 0x90 60 100
+3600 midi 0x80 60 0
+4600 btndown 4
+4700 enc 3 -63
+4800 btnup 4
+5000 midi 0x90 60 100
+6000 midi 0x80 60 0
+7000 end
