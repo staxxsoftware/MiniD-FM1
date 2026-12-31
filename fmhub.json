@@ -6,5 +6,6 @@
     "synth"
   ],
   "image": "screenshots/02-oscillators.png",
-  "sounds": "own: original MiniD factory presets synthesized in firmware"
+  "sounds": "own: original MiniD factory presets synthesized in firmware",
+  "verify": "hub-REPLACE-WITH-YOUR-CODE"
 }
