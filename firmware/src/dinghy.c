@@ -1592,8 +1592,7 @@ uint32_t decay_drawn = ~0u;
         }
         /* Direct hardware page shortcuts. On SEQ, FX is a rest, EDIT
          * is its clear modifier, and SEL recalls patterns. SEL toggles
-         * latch on the ARP page. A bank dialog
-         * never accepts these shortcuts as an accidental confirmation. */
+         * latch on the ARP page. Bank dialogs handle their own buttons. */
         if (panel_mode && panel_view!=VIEW_BANK) {
             uint32_t dest=6u;
             if (b & (1u<<BTN_ENV)) {
@@ -1624,7 +1623,8 @@ uint32_t decay_drawn = ~0u;
         }
         if (panel_mode) {
             if (panel_view==VIEW_BANK) {
-                if ((bank_mode==BANK_PATTERN_LOAD && (b&(1u<<BTN_SEL))) ||
+                if (bank_mode==BANK_SOUND_SAVE && b==(1u<<BTN_SEL)) bank_delete_action();
+                else if ((bank_mode==BANK_PATTERN_LOAD && (b&(1u<<BTN_SEL))) ||
                     (bank_mode!=BANK_PATTERN_LOAD && (b&(1u<<BTN_SAVE)))) bank_action();
             } else if (panel_view==VIEW_SEQ && (b&(1u<<BTN_SEL))) {
                 bank_open(BANK_PATTERN_LOAD); panel_view=VIEW_BANK; panel_invalidate(); panel_dirty=1;
@@ -1922,7 +1922,8 @@ midi_in();
             fm1_led_key(BTN_ARP,arp_enabled || panel_view==VIEW_ARP);
             fm1_led_key(BTN_GLO,panel_view==VIEW_LIGHTS || panel_view==VIEW_MIDI);
             fm1_led_key(BTN_REC,seq_record);
-            fm1_led_key(BTN_SAVE,(panel_view==VIEW_BANK && bank_mode!=BANK_PATTERN_LOAD)
+            fm1_led_key(BTN_SAVE,(panel_view==VIEW_BANK && bank_mode!=BANK_PATTERN_LOAD &&
+                                 bank_status!=BANK_DELETE_CONFIRM && bank_status!=BANK_DELETED)
 #if !BOARD_SMK37
                         || (panel_view==VIEW_MIDI && midi_role_pending!=minid_usb_mode())
 #endif
@@ -1934,7 +1935,8 @@ midi_in();
             fm1_led_key(BTN_FX,panel_view==VIEW_SYNTH && panel_page==2u);
             fm1_led_key(BTN_ENV,panel_view==VIEW_SYNTH && panel_page==3u);
             fm1_led_key(BTN_SEL,(panel_view==VIEW_SYNTH && panel_page==4u) ||
-                        (panel_view==VIEW_BANK && bank_mode==BANK_PATTERN_LOAD) ||
+                        (panel_view==VIEW_BANK && (bank_mode==BANK_PATTERN_LOAD ||
+                         (bank_mode==BANK_SOUND_SAVE && !bank_pending && nv_has_sound(bank_slot)))) ||
                         (panel_view==VIEW_ARP && arp_latch) || panel_view==VIEW_CHORD);
             fm1_led_key(BTN_LFO,panel_view==VIEW_SYNTH && panel_page==5u);
 #ifdef DINGHY_HOST

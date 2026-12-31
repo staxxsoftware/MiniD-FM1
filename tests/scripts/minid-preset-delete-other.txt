@@ -1,0 +1,6 @@
+# Select U01 in the user bank without recalling it.
+100 btn 9
+150 enc 2 -1
+200 btn 3
+250 btn 3
+550 end

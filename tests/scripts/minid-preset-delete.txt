@@ -1,0 +1,13 @@
+# U02 is active and is the last saved sound.
+100 btn 9
+150 btn 3
+200 btn 8
+250 btn 9
+300 btn 3
+350 enc 2 1
+400 btn 3
+450 enc 2 -1
+500 btn 3
+550 btn 9
+600 btn 3
+900 end
