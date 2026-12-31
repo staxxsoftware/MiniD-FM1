@@ -37,9 +37,9 @@ jobs:
           cp build/dinghy-0.9.1-beta.fwsc test-package/MiniD-FM1.fwsc
           python3 - <<'PY'
           from pathlib import Path
-          from tools.fm1_install import product_of
-          actual = product_of(Path("test-package/MiniD-FM1.fwsc").read_bytes())
-          if actual != "FM-1_64643001":
+          from tools.fm1_install import load_package
+          actual, _ = load_package(str(Path("test-package/MiniD-FM1.fwsc")), False)
+          if actual != "FM-1_57382419":
               raise SystemExit(f"Unexpected FM-1 identity: {actual!r}")
           print(actual)
           PY
@@ -66,24 +66,31 @@ jobs:
             const page = await browser.newPage();
             await page.goto('https://thefirmwarehub.com/submit/', {waitUntil: 'domcontentloaded'});
             const field = page.getByPlaceholder('FM-1_47000100', {exact: true});
-            await field.fill('FM-1_64643001');
-            await field.press('Tab');
             const section = page.getByRole('heading', {name: 'Is my identity free?'});
-            await page.waitForTimeout(3500);
-            const result = await section.evaluate(heading => {
+            const readChecker = () => section.evaluate(heading => {
               let sibling = heading.nextElementSibling;
               const lines = [];
               while (sibling && !/^H[1-6]$/.test(sibling.tagName)) {
-                lines.push(sibling.innerText);
+                lines.push(sibling.innerText.trim());
                 sibling = sibling.nextElementSibling;
               }
-              const containerText = heading.parentElement.innerText;
-              return (lines.join('\n').trim() || containerText).slice(0, 1800);
+              return lines.filter(Boolean).join('\n');
             });
-            console.log(result);
-            if (!/64643001/.test(result) && !/\b(free|taken|available|unused|used)\b/i.test(result)) {
-              throw new Error('The checker response could not be identified');
+            const instructions = await readChecker();
+            const proposed = 'FM-1_57382419';
+            const candidates = [proposed, 'FM-1_27461358', 'FM-1_71842563', 'FM-1_46237419'];
+            let proposedIsFree = false;
+            for (const identity of candidates) {
+              await field.fill(identity);
+              await field.press('Tab');
+              await page.waitForTimeout(2000);
+              const response = (await readChecker()).replace(instructions, '').trim();
+              console.log(identity + ' — ' + response);
+              const occupied = /^in use\b|already (?:in use|used|taken)|reserved|inside the range/i.test(response);
+              const available = /\b(?:free|available|unused)\b|not (?:in use|used|taken)|no (?:other )?firmware/i.test(response);
+              if (identity === proposed) proposedIsFree = available && !occupied;
             }
+            if (!proposedIsFree) throw new Error('The Hub did not mark ' + proposed + ' as available');
           } finally {
             await browser.close();
           }

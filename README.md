@@ -64,7 +64,7 @@ sh tests/run_tests.sh
 The host simulator writes WAV and screen PNG files into build/host.
 The hardware compiler writes build/dinghy.bin (application),
 build/loader/ota.bin (update loader) and build/dinghy.fwsc (installable
-package). Default and versioned FM-1 builds both use `FM-1_64643001`.
+package). Default and versioned FM-1 builds both use `FM-1_57382419`.
 The original `v0.9.0-beta` preview used `FM-1_990`. To reproduce that
 preview, build from its tag without `--release` using the documented
 JieLi toolchain and SDK. Compare rebuilt and published packages before

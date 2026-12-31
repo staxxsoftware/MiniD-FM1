@@ -66,7 +66,7 @@ aad8e3bd9d3d1c4fa0e54b124fc9657f3a79b8aeeeec2a75b04852ccc2fccfad
    Cancel if the model or planned write differs from expectations.
 4. Confirm once. Do not disconnect USB or power while writing/verifying.
 5. After the utility reports successful verification, restart the unit.
-   The firmware identity is `FM-1_64643001`. The original `v0.9.0-beta`
+   The firmware identity is `FM-1_57382419`. The original `v0.9.0-beta`
    preview reported `FM-1_990`.
 6. Begin at low MASTER volume. Hold HOME and press PLAY for panic
    if a note gets stuck; this stops ARP and SEQ immediately. Check the keyboard, six pages and controls,

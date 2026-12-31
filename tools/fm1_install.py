@@ -41,7 +41,7 @@ PORT_RE = re.compile(r"fm-1|smk|elite|mke-p37|starry|felucca|sloop|clipper|melod
 # (the FM-1 and the SMK-37 family under Dinghy / OberVave / Felucca (its USB name), under the other ports, the update loaders,
 # the stock firmware: as the fm1-to-smk37 reference installer, genkigenki/sloop-fm1 smk37)
 OWN_LOADER_RE = re.compile(
-    r"ota-(?:(?:FM-1|SMK-37 Pro|SMK-37 Elite|MKE-P37)_9\d\d|FM-1_64643001)", re.I
+    r"ota-(?:(?:FM-1|SMK-37 Pro|SMK-37 Elite|MKE-P37)_9\d\d|FM-1_57382419)", re.I
 )
 
 # seconds; the tests shorten them
