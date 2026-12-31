@@ -111,5 +111,78 @@ assert n==2328 and zlib.crc32(raw[12:])==crc
 assert raw[12+8:12+2264]==old[12+8:], "v1 sound/pattern/light prefix changed"
 assert raw[12+2264+1]==41 and raw[12+2264+32+1]==28
 print("V1 migration: latest old record selected, defaults for new controls, no boot writes, old data survives interrupted and verified upgrades: PASS")
+PY
+
+# Start with two different saved sounds. A failed delete must leave both
+# original slots available, including the last-saved sound at startup.
+for mode in delete delete-other; do
+    cp "$D/bank.0" "$D/$mode.0"
+    cp "$D/bank.1" "$D/$mode.1"
+done
+export MINID_HOST_STORE="$D/delete"
+MINID_HOST_CUT=1 "$HOST" "$D/delete-cut" tests/scripts/minid-preset-delete.txt > "$D/delete-cut.log"
+"$HOST" "$D/delete-recover" tests/scripts/minid-preset-recall-read.txt > "$D/delete-recover.log"
+"$HOST" "$D/delete" tests/scripts/minid-preset-delete.txt > "$D/delete.log"
+"$HOST" "$D/delete-reboot" tests/scripts/minid-preset-recall-read.txt > "$D/delete-reboot.log"
+export MINID_HOST_STORE="$D/delete-other"
+"$HOST" "$D/delete-other" tests/scripts/minid-preset-delete-other.txt > "$D/delete-other.log"
+"$HOST" "$D/delete-other-reboot" tests/scripts/minid-preset-recall-read.txt > "$D/delete-other-reboot.log"
+python3 - "$D" <<'PY'
+import re
+import struct
+import sys
+from pathlib import Path
+
+d = Path(sys.argv[1])
+def log(name):
+    return (d / f"{name}.log").read_text()
+
+def recalls(name):
+    return [int(slot) for slot in re.findall(r"PRESET RECALL (\d+)", log(name))]
+
+original_side, original = max(
+    ((side, (d / f"bank.{side}").read_bytes()[12:]) for side in (0, 1)),
+    key=lambda pair: struct.unpack_from("<I", pair[1], 4)[0],
+)
+generation = struct.unpack_from("<I", original, 4)[0]
+new_side = 1 - original_side
+
+cut = log("delete-cut")
+assert cut.count(f"MINID STORAGE simulated interrupted bank={new_side}") == 1, cut
+assert "USER DELETED" not in cut
+recover = log("delete-recover")
+assert f"gen={generation} sounds=3 patterns=0" in recover, recover
+assert recalls("delete-recover") == [33, 32, 33, 0]
+
+delete = log("delete")
+assert delete.count("MINID STORAGE save") == 1, delete
+assert "USER DELETED 2" in delete and "USER SAVED" not in delete
+assert recalls("delete") == [33, 0]
+reboot = log("delete-reboot")
+assert f"gen={generation + 1} sounds=1 patterns=0" in reboot and "MINID STORAGE save" not in reboot
+assert recalls("delete-reboot") == [32, 0, 1]
+
+other = log("delete-other")
+assert other.count("MINID STORAGE save") == 1 and "USER DELETED 1" in other
+assert recalls("delete-other") == [33]
+other_reboot = log("delete-other-reboot")
+assert f"gen={generation + 1} sounds=2 patterns=0" in other_reboot
+assert recalls("delete-other-reboot") == [33, 31, 33, 0]
+
+for name, removed, remaining, last in [("delete", 1, 0, 255), ("delete-other", 0, 1, 1)]:
+    payload = (d / f"{name}.{new_side}").read_bytes()[12:]
+    assert payload[16] == last
+    assert payload[17:24] == original[17:24]
+    for slot in (removed, remaining):
+        offset = 24 + slot * 36
+        sound = payload[offset:offset + 36]
+        values = bytes((payload[2264 + slot], payload[2296 + slot]))
+        if slot == removed:
+            assert sound == bytes(36) and values == bytes(2)
+        else:
+            assert sound == original[offset:offset + 36]
+            assert values == bytes((original[2264 + slot], original[2296 + slot]))
+    assert payload[24 + 32 * 36:2264] == original[24 + 32 * 36:2264]
+print("User preset deletion: confirmation, cancellation, interrupted write, recall and reboot: PASS")
 print("MINID PRESET RECALL CHECKS PASSED")
 PY

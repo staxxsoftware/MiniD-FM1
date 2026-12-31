@@ -80,9 +80,8 @@ sequence step pitch or arpeggiator note division as appropriate.
 Navigation does not change the sound; it only changes which settings the
 four knobs control. During the sequencer, HOME then FX/EDIT/SEL is a
 shortcut to filter/mixer/performance without triggering rest/clear/load.
-FX, ENV, LFO, EDIT and unrelated SEL/REC actions are ignored in a bank
-save/load dialog, so a preset cannot be overwritten by a page shortcut.
-HOME exits; follow SAVE or SEL prompts as before.
+Bank dialogs use the controls shown on screen. FX, ENV, LFO, EDIT and REC
+are ignored in these dialogs. HOME exits or cancels a confirmation.
 
 ## Sound banks
 
@@ -119,7 +118,16 @@ original synthesis settings. There is no custom name entry.
    **SAVED / VERIFIED**. HOME returns to the synth. HOME before the
    confirmation cancels. PLAY/record stop for saving.
 4. Recall using PRESETS. The last explicitly saved user sound is
-   restored on startup; browsing alone does not rewrite flash.
+   restored on startup while its slot exists. Browsing alone does not rewrite flash.
+
+To delete one user sound, press **SAVE** to open the user bank. Select an
+**OCCUPIED** slot, then press **SEL**. Check the slot number at
+**DELETE THIS SOUND?**, then press **SEL** again. **HOME** exits without
+deleting, and turning the slot selector cancels the confirmation. Release
+the keys and wait for **DELETED / VERIFIED**. The slot is empty and skipped
+by PRESETS after restart. If it was the active sound, MiniD switches to
+INIT. If it was the last sound saved, MiniD starts with the default sound
+next time.
 
 ## Sequencer
 

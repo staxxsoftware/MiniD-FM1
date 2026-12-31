@@ -29,7 +29,9 @@ static minid_nv_t nv_live, nv_stage;
 static uint32_t nv_side=2u;
 static uint32_t lights_dirty, lights_error, lights_force, lights_saved, lights_changed_ms;
 enum { BANK_SOUND_SAVE, BANK_PATTERN_SAVE, BANK_PATTERN_LOAD };
-enum { BANK_READY, BANK_WAIT, BANK_SAVED, BANK_ERROR, BANK_EMPTY, BANK_LOADED };
+enum { BANK_READY, BANK_WAIT, BANK_SAVED, BANK_ERROR, BANK_EMPTY, BANK_LOADED,
+       BANK_DELETE_CONFIRM, BANK_DELETED, BANK_DELETE_ERROR };
+enum { BANK_WRITE_NONE, BANK_WRITE_SAVE, BANK_WRITE_DELETE };
 static uint32_t bank_mode, bank_slot, bank_status, bank_pending;
 
 static uint32_t nv_has_sound(uint32_t slot)
@@ -197,24 +199,41 @@ static void bank_turn(int32_t d)
 }
 static void bank_action(void)
 {
-    if(bank_pending || bank_status==BANK_SAVED) return;
+    if(bank_pending || bank_status==BANK_SAVED || bank_status==BANK_DELETED ||
+       bank_status==BANK_DELETE_CONFIRM) return;
     if(bank_mode==BANK_PATTERN_LOAD) {
         if(nv_has_pattern(bank_slot)) { pattern_recall(bank_slot); bank_status=BANK_LOADED; }
         else bank_status=BANK_EMPTY;
     } else {
         arp_disable(); seq_stop(); seq_record=0;
-        bank_pending=1; bank_status=BANK_WAIT;
+        bank_pending=BANK_WRITE_SAVE; bank_status=BANK_WAIT;
     }
 }
+static void bank_delete_action(void)
+{
+    if(bank_pending || !nv_has_sound(bank_slot)) return;
+    if(bank_status!=BANK_DELETE_CONFIRM) {
+        bank_status=BANK_DELETE_CONFIRM;
+        return;
+    }
+    arp_disable(); seq_stop(); seq_record=0;
+    bank_pending=BANK_WRITE_DELETE; bank_status=BANK_WAIT;
+}
 /* Main loop, after MIDI and LCD work: never write during playback or release.
- * A pending explicit save takes precedence over debounced lighting writes. */
+ * A pending bank change takes precedence over debounced lighting writes. */
 static void nv_poll(void)
 {
     uint32_t changed;
     if(seq_running || arp_enabled || !quiet() || fm1_in.notes) return;
     if(bank_pending) {
+        int deleting=bank_pending==BANK_WRITE_DELETE;
         nv_stage=nv_live;
-        if(bank_mode==BANK_SOUND_SAVE) {
+        if(deleting) {
+            nv_stage.sounds_used&=~(1u<<bank_slot);
+            memset(&nv_stage.sounds[bank_slot],0,sizeof nv_stage.sounds[bank_slot]);
+            nv_stage.sound_chord[bank_slot]=nv_stage.sound_wheel[bank_slot]=0;
+            if(nv_stage.last_sound==bank_slot) nv_stage.last_sound=MINID_NONE;
+        } else if(bank_mode==BANK_SOUND_SAVE) {
             preset_capture(&nv_stage.sounds[bank_slot]);
             nv_stage.sound_chord[bank_slot]=(uint8_t)chord_state;
             nv_stage.sound_wheel[bank_slot]=(uint8_t)mod_wheel;
@@ -225,8 +244,14 @@ static void nv_poll(void)
             nv_stage.patterns_used|=1u<<bank_slot;
             nv_stage.last_pattern=bank_slot;
         }
-        if(nv_commit()) bank_status=BANK_ERROR;
-        else {
+        if(nv_commit()) bank_status=deleting?BANK_DELETE_ERROR:BANK_ERROR;
+        else if(deleting) {
+            bank_status=BANK_DELETED;
+            if(preset_index==MINID_PRESET_COUNT+bank_slot) preset_load(0);
+#ifdef DINGHY_HOST
+            printf("USER DELETED %u\n",(unsigned)bank_slot+1u);
+#endif
+        } else {
             bank_status=BANK_SAVED;
             if(bank_mode==BANK_SOUND_SAVE) {
                 preset_index=MINID_PRESET_COUNT+bank_slot; preset_edited=0;
@@ -236,7 +261,7 @@ static void nv_poll(void)
 #endif
             } else { seq_slot=bank_slot; seq_edited=0; }
         }
-        bank_pending=0;
+        bank_pending=BANK_WRITE_NONE;
         return;
     }
     changed=fm1_ms-lights_changed_ms;

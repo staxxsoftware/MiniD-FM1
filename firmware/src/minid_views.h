@@ -118,6 +118,8 @@ static void bank_draw(void)
     uint32_t occupied=bank_mode==BANK_SOUND_SAVE?nv_has_sound(bank_slot):nv_has_pattern(bank_slot);
     const char *title=bank_mode==BANK_SOUND_SAVE?"MiniD SAVE SOUND":bank_mode==BANK_PATTERN_SAVE?"MiniD SAVE PATTERN":"MiniD LOAD PATTERN";
     const char *status=bank_status==BANK_WAIT?"RELEASE KEYS / WAIT":bank_status==BANK_ERROR?"SAVE FAILED - RETRY":
+        bank_status==BANK_DELETE_CONFIRM?"DELETE THIS SOUND?":bank_status==BANK_DELETED?"DELETED / VERIFIED":
+        bank_status==BANK_DELETE_ERROR?"DELETE FAILED - RETRY":
         bank_status==BANK_SAVED?"SAVED / VERIFIED":bank_status==BANK_LOADED?"PATTERN LOADED":
         bank_status==BANK_EMPTY?"EMPTY - SELECT ANOTHER":
         bank_mode==BANK_PATTERN_LOAD?(occupied?"SEL TO RECALL":"EMPTY SLOT"):
@@ -156,12 +158,17 @@ static void bank_draw(void)
     cv_rect(0,0,240,1,P_EDGE);
     cv_text(8,3,&FONT_S,slot,P_ACTIVE);
     cv_text(44,3,&FONT_S,occupied?"OCCUPIED":"EMPTY",P_MUTED);
-    cv_text(8,21,&FONT_S,status,bank_status==BANK_SAVED || bank_status==BANK_LOADED?P_ACTIVE:P_CREAM);
+    cv_text(8,21,&FONT_S,status,
+            bank_status==BANK_SAVED || bank_status==BANK_LOADED || bank_status==BANK_DELETED?P_ACTIVE:P_CREAM);
     cv_blit(0,168);
     cv_begin(240,32,P_BG);
     cv_rect(0,0,240,1,P_EDGE);
-    cv_text(8,2,&FONT_S,bank_mode==BANK_PATTERN_LOAD?"SEL: RECALL":"SAVE: CONFIRM",P_MUTED);
-    cv_text(8,16,&FONT_S,bank_mode==BANK_SOUND_SAVE?"HOME: EXIT":"SEQ: RETURN  HOME: EXIT",P_MUTED);
+    cv_text(8,2,&FONT_S,bank_status==BANK_DELETE_CONFIRM?"SEL: CONFIRM DELETE":
+            bank_status==BANK_DELETED?"TURN TO SELECT":
+            bank_mode==BANK_PATTERN_LOAD?"SEL: RECALL":"SAVE: CONFIRM",P_MUTED);
+    cv_text(8,16,&FONT_S,bank_status==BANK_DELETE_CONFIRM?"HOME: CANCEL":
+            bank_mode!=BANK_SOUND_SAVE?"SEQ: RETURN  HOME: EXIT":
+            occupied?"SEL: DELETE  HOME: EXIT":"HOME: EXIT",P_MUTED);
     cv_blit(0,208); lcd_sync();
 }
 
