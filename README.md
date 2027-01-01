@@ -1,7 +1,5 @@
 # MiniD — FM-1
 
-MiniD was formerly distributed as MiniD Faithful.
-
 MiniD is an independent three-oscillator subtractive synth
 firmware for the physical M-VAVE FM-1, derived from Dinghy and the
 Felucca/SLOOP platform. The application includes retro-styled control
@@ -12,6 +10,10 @@ The firmware is **not** official M-VAVE or Moog firmware.
 The complete user and recovery instructions are in the release root.
 For controls, persistence and limits from within this source tree,
 see [docs/MINID-EXPANSION.md](docs/MINID-EXPANSION.md).
+
+## Play MiniD in your browser
+
+[MiniD v0.9.2-beta browser build](browser/v0.9.2-beta/README.md) is available as a separate `.rfm1` cartridge, with corresponding source and test results. Open it in FM-1 Pocket Player or a compatible browser simulator. Do not flash it to an FM-1; the hardware `.fwsc` release is unchanged.
 
 ## Build from this source
 

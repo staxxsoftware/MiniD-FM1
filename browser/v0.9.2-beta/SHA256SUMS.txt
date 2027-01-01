@@ -1,0 +1,2 @@
+675deb866bcbf8647134808b0a90c6e11f8b513b3015e46e8412b895461306ef  minid-0.9.2-beta.rfm1
+8f1d2b55c8aa9d824dc66efbab9b7fae497ff176ae6ff5c376e563ed731f49c0  MiniD-0.9.2-beta-browser-source.zip

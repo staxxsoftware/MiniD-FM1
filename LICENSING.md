@@ -1,6 +1,6 @@
 # Licensing
 
-MiniD Faithful is a modified distribution of Dinghy. Dinghy is free software under the GNU General Public License, version 3 only (`GPL-3.0-only`, full text in
+MiniD is a modified distribution of Dinghy. Dinghy is free software under the GNU General Public License, version 3 only (`GPL-3.0-only`, full text in
 `LICENSE`). You may use, study, change and share it. If you give someone a firmware built from it, give them its
 complete source under the same licence too.
 
@@ -35,4 +35,4 @@ belong to their owners. Dinghy is not made or endorsed by them.
 
 ## MiniD distribution
 
-See `SOURCE-NOTICE.md` for the dated modification notice. MiniD Faithful is independent and is not made or endorsed by M-VAVE, Moog or the upstream authors. The project does not use the Dinghy logo.
+See `SOURCE-NOTICE.md` for the dated modification notice. MiniD is independent and is not made or endorsed by M-VAVE, Moog or the upstream authors. The project does not use the Dinghy logo.
